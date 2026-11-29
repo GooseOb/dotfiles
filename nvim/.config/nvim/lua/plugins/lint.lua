@@ -11,6 +11,9 @@ return {
 				"javascriptreact",
 				"typescriptreact",
 			},
+			-- Uses the repo's phpcs.xml.dist when nvim's cwd is the project root.
+			-- WPCS itself comes from `composer install` in the project.
+			phpcs = { "php" },
 		})
 
 		lint.linters.eslint_d = require("lint.util").wrap(lint.linters.eslint_d, function(diagnostic)

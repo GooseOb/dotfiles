@@ -1,7 +1,6 @@
 local data_path = vim.fn.stdpath("data")
 local mason_packages_path = data_path .. "/mason/packages"
-local vue_typescript_plugin_path = mason_packages_path
-	.. "/vue-language-server/node_modules/@vue/typescript-plugin"
+local vue_typescript_plugin_path = mason_packages_path .. "/vue-language-server/node_modules/@vue/typescript-plugin"
 
 return {
 	tinymist = {
@@ -24,7 +23,7 @@ return {
 			"typescript",
 			"typescript.tsx",
 			"typescriptreact",
-			"vue"
+			"vue",
 		},
 	},
 	ts_ls = {
@@ -54,6 +53,96 @@ return {
 	cssls = {},
 	clangd = {},
 	emmet_ls = {},
+	intelephense = {
+		settings = {
+			intelephense = {
+				telemetry = { enabled = false },
+				environment = {
+					phpVersion = "8.3.0",
+					-- nvim does not expand ${workspaceFolder}: absolute path.
+					includePaths = {
+						"/home/gooseob/projects/wp/vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php",
+					},
+				},
+				-- 'stubs' replaces the default list, so the full list +
+				-- "wordpress" (built-in WP core stubs) is required.
+				stubs = {
+					"apache",
+					"bcmath",
+					"bz2",
+					"calendar",
+					"com_dotnet",
+					"Core",
+					"ctype",
+					"curl",
+					"date",
+					"dba",
+					"dom",
+					"enchant",
+					"exif",
+					"FFI",
+					"fileinfo",
+					"filter",
+					"fpm",
+					"ftp",
+					"gd",
+					"gettext",
+					"gmp",
+					"hash",
+					"iconv",
+					"imap",
+					"intl",
+					"json",
+					"ldap",
+					"libxml",
+					"mbstring",
+					"meta",
+					"mysqli",
+					"oci8",
+					"odbc",
+					"openssl",
+					"pcntl",
+					"pcre",
+					"PDO",
+					"pdo_ibm",
+					"pdo_mysql",
+					"pdo_pgsql",
+					"pdo_sqlite",
+					"pgsql",
+					"Phar",
+					"posix",
+					"pspell",
+					"readline",
+					"Reflection",
+					"session",
+					"shmop",
+					"SimpleXML",
+					"snmp",
+					"soap",
+					"sockets",
+					"sodium",
+					"SPL",
+					"sqlite3",
+					"standard",
+					"superglobals",
+					"sysvmsg",
+					"sysvsem",
+					"sysvshm",
+					"tidy",
+					"tokenizer",
+					"xml",
+					"xmlreader",
+					"xmlrpc",
+					"xmlwriter",
+					"xsl",
+					"Zend OPcache",
+					"zip",
+					"zlib",
+					"wordpress",
+				},
+			},
+		},
+	},
 	svelte = {},
 	tailwindcss = {},
 	jsonls = {
@@ -118,6 +207,9 @@ return {
 			},
 		},
 	},
+	dartls = {
+		filetypes = { "dart" },
+	},
 	vue_ls = {
 		filetypes = {
 			"vue",
@@ -131,4 +223,5 @@ return {
 			},
 		},
 	},
+	slint_lsp = {},
 }

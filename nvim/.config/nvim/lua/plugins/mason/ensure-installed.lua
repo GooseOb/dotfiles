@@ -20,4 +20,6 @@ return {
 	"json-lsp",
 	"basedpyright",
 	"actionlint",
+	"intelephense",
+	"phpcs",
 }
